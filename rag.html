@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>保险条款 RAG Demo · InsightAI</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" aria-label="返回项目总览">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.4c0 4.4 3.2 7.7 7.5 9.6 4.3-1.9 7.5-5.2 7.5-9.6V6L12 3Z"/><path d="m8.7 12.1 2.1 2.1 4.5-4.6"/></svg>
+        </span>
+        <span><span class="brand-name">InsightAI</span><span class="brand-sub">保险智能应用实验室</span></span>
+      </a>
+      <nav class="nav" aria-label="主导航">
+        <a href="index.html">项目总览</a>
+        <a href="intent.html">意图识别</a>
+        <a class="active" href="rag.html">条款 RAG</a>
+        <a href="agent.html">多智能体顾问</a>
+      </nav>
+      <span class="demo-label">模拟检索链路</span>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="hero">
+      <div>
+        <span class="eyebrow">Project 02 · Retrieval Augmented Generation</span>
+        <h1>保险条款智能检索与辅助培训</h1>
+        <p class="hero-desc">模拟从条款解析、混合检索、精排到引用回答的完整 RAG 链路，可切换检索策略并查看召回条款。</p>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-secondary" href="agent.html">下一个：多智能体顾问</a>
+      </div>
+    </section>
+
+    <section class="kb-layout">
+      <aside class="card kb-sidebar">
+        <div class="kb-head">
+          <div class="card-head" style="margin-bottom: 0;">
+            <div>
+              <h2 class="card-title">条款知识库</h2>
+              <p class="card-sub">4 份文档 · 128 个切片</p>
+            </div>
+            <span class="badge badge-green">已索引</span>
+          </div>
+          <div class="kb-search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+            <input id="docSearch" class="input" type="search" placeholder="搜索知识库文档">
+          </div>
+        </div>
+        <div id="docList" class="doc-list">
+          <button class="doc-item active" type="button" data-doc="all">
+            <span class="doc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6l2 2h8v14H4V4Z"/></svg></span>
+            <span><span class="doc-name">全部条款</span><span class="doc-meta">跨产品检索 · 128 chunks</span></span>
+          </button>
+          <button class="doc-item" type="button" data-doc="重疾险">
+            <span class="doc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.4-7 10-7 10Z"/><path d="M8 12h8M12 8v8"/></svg></span>
+            <span><span class="doc-name">康惠保重疾险条款</span><span class="doc-meta">42 chunks · 2026 版</span></span>
+          </button>
+          <button class="doc-item" type="button" data-doc="医疗险">
+            <span class="doc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.4-7 10-7 10Z"/><path d="M9 12h6M12 9v6"/></svg></span>
+            <span><span class="doc-name">e生保医疗险条款</span><span class="doc-meta">36 chunks · 2026 版</span></span>
+          </button>
+          <button class="doc-item" type="button" data-doc="意外险">
+            <span class="doc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v5c0 4.5 3.2 8 8 10 4.8-2 8-5.5 8-10V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+            <span><span class="doc-name">综合意外险条款</span><span class="doc-meta">28 chunks · 2026 版</span></span>
+          </button>
+          <button class="doc-item" type="button" data-doc="车险">
+            <span class="doc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 10 2-5h10l2 5M4 10h16v8H4v-8Z"/><circle cx="7.5" cy="18" r="1.5"/><circle cx="16.5" cy="18" r="1.5"/></svg></span>
+            <span><span class="doc-name">车险综合示范条款</span><span class="doc-meta">22 chunks · 2026 版</span></span>
+          </button>
+        </div>
+      </aside>
+
+      <div class="stack">
+        <article class="card card-pad">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">条款问答</h2>
+              <p class="card-sub">输入业务问题，模拟检索与生成过程</p>
+            </div>
+            <div class="segment" aria-label="检索策略">
+              <button type="button" data-strategy="vector">向量</button>
+              <button type="button" data-strategy="keyword">关键词</button>
+              <button class="active" type="button" data-strategy="hybrid">混合检索</button>
+            </div>
+          </div>
+          <label class="field-label" for="ragQuery"><span>问题</span><span class="field-hint">支持口语化与指代</span></label>
+          <input id="ragQuery" class="input" type="text" maxlength="160" placeholder="例如：等待期内确诊重疾，还能赔吗？">
+          <div class="example-row" aria-label="示例问题">
+            <button class="chip" type="button">等待期内确诊重疾，还能赔吗？</button>
+            <button class="chip" type="button">百万医疗险有免赔额吗？</button>
+            <button class="chip" type="button">车险出险后需要准备哪些材料？</button>
+            <button class="chip" type="button">猝死属于意外险保障范围吗？</button>
+          </div>
+          <div class="action-row">
+            <span class="badge badge-gray">BGE-M3 + BGE-Reranker</span>
+            <button id="searchBtn" class="btn btn-primary" type="button">
+              开始检索
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+            </button>
+          </div>
+          <div id="pipeline" class="pipeline">
+            <div class="pipe-step" data-step="0"><span class="pipe-name">查询改写</span><span class="pipe-time">等待</span></div>
+            <div class="pipe-step" data-step="1"><span class="pipe-name">混合召回</span><span class="pipe-time">等待</span></div>
+            <div class="pipe-step" data-step="2"><span class="pipe-name">精排归组</span><span class="pipe-time">等待</span></div>
+            <div class="pipe-step" data-step="3"><span class="pipe-name">生成引用</span><span class="pipe-time">等待</span></div>
+          </div>
+        </article>
+
+        <article class="card card-pad">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">回答与引用</h2>
+              <p class="card-sub">模拟带条款溯源的回答</p>
+            </div>
+            <span id="ragStatus" class="badge badge-gray">等待检索</span>
+          </div>
+          <div id="ragResult" class="result-empty">
+            <div>
+              <div class="empty-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M8 10.5h5M10.5 8v5"/></svg>
+              </div>
+              <p style="margin-bottom: 0;">输入问题后，查看回答、引用条款和检索指标</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="card card-pad">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">召回条款</h2>
+              <p class="card-sub">Top-K 候选片段，模拟父文档归组后的结果</p>
+            </div>
+            <span id="retrieveCount" class="badge badge-gray">0 条</span>
+          </div>
+          <div id="retrievedList" class="retrieved-list">
+            <p class="muted small" style="margin-bottom: 0;">暂无召回结果</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span><strong>InsightAI</strong> · 条款 RAG Demo</span>
+    <span>纯前端模拟 · 条款内容为演示用途</span>
+  </footer>
+
+  <script src="rag.js"></script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>多智能体保险顾问 Demo · InsightAI</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" aria-label="返回项目总览">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.4c0 4.4 3.2 7.7 7.5 9.6 4.3-1.9 7.5-5.2 7.5-9.6V6L12 3Z"/><path d="m8.7 12.1 2.1 2.1 4.5-4.6"/></svg>
+        </span>
+        <span><span class="brand-name">InsightAI</span><span class="brand-sub">保险智能应用实验室</span></span>
+      </a>
+      <nav class="nav" aria-label="主导航">
+        <a href="index.html">项目总览</a>
+        <a href="intent.html">意图识别</a>
+        <a href="rag.html">条款 RAG</a>
+        <a class="active" href="agent.html">多智能体顾问</a>
+      </nav>
+      <span class="demo-label">模拟业务闭环</span>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="hero">
+      <div>
+        <span class="eyebrow">Project 01 · Multi-Agent Advisor</span>
+        <h1>保险智能顾问系统</h1>
+        <p class="hero-desc">通过对话模拟意图路由、智能体编排、MCP 工具调用、分层追问和条款引用。右侧执行轨迹展示每一步发生了什么。</p>
+      </div>
+      <div class="hero-actions">
+        <button id="resetChat" class="btn btn-secondary" type="button">重置对话</button>
+      </div>
+    </section>
+
+    <section class="chat-layout">
+      <article class="card chat-panel">
+        <div class="chat-head">
+          <div class="chat-agent">
+            <span class="agent-avatar">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="16" height="13" rx="3"/><path d="M12 3v4M8 12h.01M16 12h.01M9 16h6"/></svg>
+            </span>
+            <div>
+              <h2 class="card-title" style="margin-bottom: 1px;">保险智能顾问</h2>
+              <p class="card-sub">多智能体协同 · 条款可溯源 · 低置信度转人工</p>
+            </div>
+          </div>
+          <span class="badge badge-green">在线</span>
+        </div>
+
+        <div id="chatMessages" class="chat-messages" aria-live="polite">
+          <div class="message assistant">
+            <span class="message-avatar">AI</span>
+            <div class="message-bubble">
+              你好，我是保险智能顾问。可以咨询产品推荐、条款解读、核保注意事项或理赔材料，我会根据问题路由到对应智能体。
+              <div class="message-meta"><span class="badge badge-blue">多智能体</span><span class="badge badge-gray">模拟回答</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="chat-input-wrap">
+          <div class="example-row" style="margin-top: 0; margin-bottom: 10px;" aria-label="示例问题">
+            <button class="chip" type="button">等待期内确诊重疾能赔吗？</button>
+            <button class="chip" type="button">帮我推荐一份重疾险</button>
+            <button class="chip" type="button">有甲状腺结节还能投保吗？</button>
+            <button class="chip" type="button">车险出险需要哪些材料？</button>
+          </div>
+          <div class="chat-input-row">
+            <textarea id="chatInput" class="textarea" maxlength="300" placeholder="输入保险问题，Enter 发送，Shift + Enter 换行"></textarea>
+            <button id="sendBtn" class="send-btn" type="button" aria-label="发送消息">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4 20-7Z"/><path d="M22 2 11 13"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <aside class="card trace-panel">
+        <div class="chat-head">
+          <div>
+            <h2 class="card-title">执行轨迹</h2>
+            <p class="card-sub">实时查看意图、智能体与工具调用</p>
+          </div>
+          <span id="traceStatus" class="badge badge-gray">空闲</span>
+        </div>
+        <div class="trace-body">
+          <div class="field-label"><span>智能体状态</span><span class="field-hint">4 个业务智能体</span></div>
+          <div id="agentGrid" class="agent-grid">
+            <div class="agent-card" data-agent="product"><div class="agent-card-title"><span class="status-dot"></span>产品咨询</div><p>产品对比与推荐</p></div>
+            <div class="agent-card" data-agent="underwriting"><div class="agent-card-title"><span class="status-dot"></span>智能核保</div><p>健康告知与规则</p></div>
+            <div class="agent-card" data-agent="claim"><div class="agent-card-title"><span class="status-dot"></span>理赔初审</div><p>材料与流程辅助</p></div>
+            <div class="agent-card" data-agent="clause"><div class="agent-card-title"><span class="status-dot"></span>条款解读</div><p>检索、解释与引用</p></div>
+          </div>
+
+          <div class="field-label"><span>本次执行步骤</span><span class="field-hint">模拟 Trace</span></div>
+          <div id="traceList" class="trace-list">
+            <div class="trace-item">
+              <span class="trace-dot">1</span>
+              <div><div class="trace-title">等待用户输入</div><div class="trace-desc">发送问题后，这里会展示完整执行链路。</div></div>
+            </div>
+          </div>
+
+          <div style="margin-top: 20px;">
+            <div class="field-label"><span>工具调用</span><span class="field-hint">MCP Tool</span></div>
+            <div id="toolBox" class="tool-box">等待工具调用…</div>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span><strong>InsightAI</strong> · 多智能体顾问 Demo</span>
+    <span>纯前端模拟 · 不构成投保或理赔建议</span>
+  </footer>
+
+  <script src="agent.js"></script>
+</body>
+</html>

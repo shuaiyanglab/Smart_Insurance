@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>意图识别 Demo · InsightAI</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" aria-label="返回项目总览">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.4c0 4.4 3.2 7.7 7.5 9.6 4.3-1.9 7.5-5.2 7.5-9.6V6L12 3Z"/><path d="m8.7 12.1 2.1 2.1 4.5-4.6"/></svg>
+        </span>
+        <span><span class="brand-name">InsightAI</span><span class="brand-sub">保险智能应用实验室</span></span>
+      </a>
+      <nav class="nav" aria-label="主导航">
+        <a href="index.html">项目总览</a>
+        <a class="active" href="intent.html">意图识别</a>
+        <a href="rag.html">条款 RAG</a>
+        <a href="agent.html">多智能体顾问</a>
+      </nav>
+      <span class="demo-label">模拟模型推理</span>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="hero">
+      <div>
+        <span class="eyebrow">Project 03 · Intent Classification</span>
+        <h1>智能客服意图识别</h1>
+        <p class="hero-desc">输入一句客户咨询，模拟 BERT 多标签分类过程。页面会展示主意图、置信度排序、分流建议与低置信度提示。</p>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-secondary" href="rag.html">下一个：条款 RAG</a>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <div class="stack">
+        <article class="card card-pad">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">客户咨询输入</h2>
+              <p class="card-sub">支持口语化表达、多意图和保险行业简称</p>
+            </div>
+            <span class="badge badge-amber">BERT Demo</span>
+          </div>
+          <label class="field-label" for="queryInput">
+            <span>咨询文本</span>
+            <span class="field-hint" id="charCount">0 / 200</span>
+          </label>
+          <textarea id="queryInput" class="textarea" maxlength="200" placeholder="例如：我之前买的重疾险，等待期生病能赔吗？还想退保能退多少钱？"></textarea>
+          <div class="example-row" aria-label="示例问题">
+            <button class="chip" type="button">我之前买的重疾险，等待期生病能赔吗？</button>
+            <button class="chip" type="button">车险出险了，理赔需要准备哪些材料？</button>
+            <button class="chip" type="button">这个保险太贵了，我想退保能退多少钱？</button>
+            <button class="chip" type="button">你好，在吗？</button>
+          </div>
+          <div class="action-row">
+            <div class="strategy-row">
+              <span class="badge badge-gray">多标签</span>
+              <span class="badge badge-gray">阈值 0.35</span>
+              <span class="badge badge-gray">Macro-F1 0.87</span>
+            </div>
+            <button id="classifyBtn" class="btn btn-primary" type="button">
+              开始识别
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+            </button>
+          </div>
+        </article>
+
+        <article class="card card-pad">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">识别结果</h2>
+              <p class="card-sub">概率为本地模拟值，用于展示交互与可视化</p>
+            </div>
+            <span id="resultStatus" class="badge badge-gray">等待输入</span>
+          </div>
+          <div id="resultArea" class="result-empty">
+            <div>
+              <div class="empty-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H8l-4 4V5Z"/><path d="M8 9h8M8 12h5"/></svg>
+              </div>
+              <p style="margin-bottom: 0;">输入咨询文本后，点击“开始识别”查看结果</p>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <aside class="stack">
+        <article class="card card-pad">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">分流配置</h2>
+              <p class="card-sub">模拟置信度阈值与路由策略</p>
+            </div>
+          </div>
+          <label class="field-label" for="thresholdRange"><span>置信度阈值</span><span id="thresholdValue" class="badge badge-blue">0.35</span></label>
+          <input id="thresholdRange" type="range" min="0.2" max="0.8" step="0.05" value="0.35" style="width: 100%; accent-color: #2563eb;">
+          <div class="notice" style="margin-top: 16px; border-color: #fde68a; color: #92400e; background: #fffbeb;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.8 20h18.4L12 3Z"/><path d="M12 9v4M12 16.5v.5"/></svg>
+            <div>低于阈值的意图不进入自动分流，可转人工或通用对话流程。</div>
+          </div>
+        </article>
+
+        <article class="card card-pad">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">识别历史</h2>
+              <p class="card-sub">最近 5 次模拟识别</p>
+            </div>
+            <button id="clearHistory" class="btn btn-ghost" type="button" style="min-height: 30px; padding: 4px 8px;">清空</button>
+          </div>
+          <div id="historyList" class="history-list">
+            <p class="muted small" style="margin-bottom: 0;">暂无识别记录</p>
+          </div>
+        </article>
+
+        <article class="card card-pad">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">模型评估</h2>
+              <p class="card-sub">模拟内部测试集结果</p>
+            </div>
+          </div>
+          <div class="metric-grid">
+            <div class="metric"><div class="metric-label">Accuracy</div><div class="metric-value">91.8%</div><div class="metric-note">规则基线 +16pp</div></div>
+            <div class="metric"><div class="metric-label">Macro-F1</div><div class="metric-value">0.87</div><div class="metric-note">8 类意图</div></div>
+            <div class="metric"><div class="metric-label">Auto Rate</div><div class="metric-value">55%</div><div class="metric-note">自动分流率</div></div>
+          </div>
+        </article>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span><strong>InsightAI</strong> · 意图识别 Demo</span>
+    <span>纯前端模拟 · 不连接真实模型</span>
+  </footer>
+
+  <script src="intent.js"></script>
+</body>
+</html>
